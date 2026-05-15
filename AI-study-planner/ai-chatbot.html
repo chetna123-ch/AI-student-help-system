@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - AI Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>AI Student Planner</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="ai-chatbot.html" class="nav-link active">AI Chatbot</a>
+                <a href="resume-builder.html" class="nav-link">Resume Builder</a>
+                <a href="ppt-maker.html" class="nav-link">PPT Maker</a>
+                <a href="study-videos.html" class="nav-link">Study Videos</a>
+                <a href="timetable.html" class="nav-link">Timetable</a>
+                <a href="notes.html" class="nav-link">Notes</a>
+                <a href="goals.html" class="nav-link">Goals</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <button id="menu-toggle" class="menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Home</a>
+            <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+            <a href="ai-chatbot.html" class="sidebar-link active">AI Chatbot</a>
+            <a href="resume-builder.html" class="sidebar-link">Resume Builder</a>
+            <a href="ppt-maker.html" class="sidebar-link">PPT Maker</a>
+            <a href="study-videos.html" class="sidebar-link">Study Videos</a>
+            <a href="timetable.html" class="sidebar-link">Timetable</a>
+            <a href="notes.html" class="sidebar-link">Notes</a>
+            <a href="goals.html" class="sidebar-link">Goals</a>
+            <a href="about.html" class="sidebar-link">About</a>
+            <a href="contact.html" class="sidebar-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Chatbot Container -->
+    <main class="chatbot-main">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">
+                    <span>🤖</span>
+                </div>
+                <div class="chatbot-info">
+                    <h1>AI Study Assistant</h1>
+                    <p>Online • Ready to help</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hello! I'm your AI Study Assistant. How can I help you with your studies today? You can ask me about study tips, time management, exam preparation, or anything else!</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="quick-questions">
+                    <button class="quick-btn" onclick="sendQuickMessage('study tips')">Study Tips</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('time management')">Time Management</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('exam preparation')">Exam Prep</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('motivation')">Motivation</button>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="message-input" placeholder="Type your message here..." onkeypress="handleKeyPress(event)">
+                    <button id="send-btn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Student Planner</h3>
+                    <p>Your intelligent companion for academic success.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="ai-chatbot.html">AI Chatbot</a>
+                    <a href="resume-builder.html">Resume Builder</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <a href="ppt-maker.html">PPT Maker</a>
+                    <a href="study-videos.html">Study Videos</a>
+                    <a href="timetable.html">Timetable</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Student Planner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

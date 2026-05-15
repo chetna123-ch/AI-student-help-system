@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Student Planner - Your AI Powered Student Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>AI Student Planner</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="ai-chatbot.html" class="nav-link">AI Chatbot</a>
+                <a href="resume-builder.html" class="nav-link">Resume Builder</a>
+                <a href="ppt-maker.html" class="nav-link">PPT Maker</a>
+                <a href="study-videos.html" class="nav-link">Study Videos</a>
+                <a href="timetable.html" class="nav-link">Timetable</a>
+                <a href="notes.html" class="nav-link">Notes</a>
+                <a href="goals.html" class="nav-link">Goals</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <button id="menu-toggle" class="menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link active">Home</a>
+            <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+            <a href="ai-chatbot.html" class="sidebar-link">AI Chatbot</a>
+            <a href="resume-builder.html" class="sidebar-link">Resume Builder</a>
+            <a href="ppt-maker.html" class="sidebar-link">PPT Maker</a>
+            <a href="study-videos.html" class="sidebar-link">Study Videos</a>
+            <a href="timetable.html" class="sidebar-link">Timetable</a>
+            <a href="notes.html" class="sidebar-link">Notes</a>
+            <a href="goals.html" class="sidebar-link">Goals</a>
+            <a href="about.html" class="sidebar-link">About</a>
+            <a href="contact.html" class="sidebar-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Your AI Powered Student Companion</h1>
+            <p class="hero-subtitle">Boost your productivity with intelligent tools designed for modern students. Plan, learn, and achieve your goals with AI assistance.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('features')">Start Planning</button>
+                <button class="btn-secondary" onclick="scrollToSection('dashboard-preview')">Explore AI Tools</button>
+            </div>
+        </div>
+        <div class="hero-bg">
+            <div class="floating-icon icon1">🤖</div>
+            <div class="floating-icon icon2">📚</div>
+            <div class="floating-icon icon3">🎯</div>
+            <div class="floating-icon icon4">📊</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Powerful AI Tools for Students</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>AI Chatbot</h3>
+                    <p>Get instant help with study tips, time management, and career guidance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Resume Builder</h3>
+                    <p>Create professional resumes with AI-powered suggestions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>PPT Maker</h3>
+                    <p>Generate stunning presentations in minutes with AI assistance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎥</div>
+                    <h3>Study Videos</h3>
+                    <p>Access curated educational videos for all subjects.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Smart Timetable</h3>
+                    <p>AI-optimized study schedules tailored to your needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Notes Manager</h3>
+                    <p>Organize and search your notes with intelligent tagging.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Goal Tracker</h3>
+                    <p>Set and track your academic goals with progress visualization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview Section -->
+    <section id="dashboard-preview" class="dashboard-preview">
+        <div class="container">
+            <h2 class="section-title">Your Productivity Dashboard</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Study Hours</h3>
+                    <div class="stat-value">42h</div>
+                    <p>This week</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Tasks Completed</h3>
+                    <div class="stat-value">28</div>
+                    <p>This month</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Productivity Score</h3>
+                    <div class="stat-value">85%</div>
+                    <p>Average</p>
+                </div>
+            </div>
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Weekly Study Distribution</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Monthly Progress</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Students Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"This AI planner has completely transformed my study habits. The chatbot gives amazing advice!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍🎓</div>
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <span>Computer Science Student</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The resume builder created a professional CV that got me my dream job. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍💼</div>
+                        <div>
+                            <h4>Mike Chen</h4>
+                            <span>Engineering Graduate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"PPT Maker saved me hours of work. The AI suggestions are spot on!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍🏫</div>
+                        <div>
+                            <h4>David Wilson</h4>
+                            <span>Business Student</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Student Planner</h3>
+                    <p>Your intelligent companion for academic success.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="ai-chatbot.html">AI Chatbot</a>
+                    <a href="resume-builder.html">Resume Builder</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <a href="ppt-maker.html">PPT Maker</a>
+                    <a href="study-videos.html">Study Videos</a>
+                    <a href="timetable.html">Timetable</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Student Planner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Charts
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Math', 'Science', 'English', 'History', 'Programming'],
+                datasets: [{
+                    data: [25, 20, 15, 10, 30],
+                    backgroundColor: ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ef4444']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Study Hours',
+                    data: [8, 12, 10, 12],
+                    backgroundColor: '#8b5cf6'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

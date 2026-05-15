@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>AI Student Planner</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="ai-chatbot.html" class="nav-link">AI Chatbot</a>
+                <a href="resume-builder.html" class="nav-link">Resume Builder</a>
+                <a href="ppt-maker.html" class="nav-link">PPT Maker</a>
+                <a href="study-videos.html" class="nav-link">Study Videos</a>
+                <a href="timetable.html" class="nav-link">Timetable</a>
+                <a href="notes.html" class="nav-link">Notes</a>
+                <a href="goals.html" class="nav-link">Goals</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <button id="menu-toggle" class="menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Home</a>
+            <a href="dashboard.html" class="sidebar-link active">Dashboard</a>
+            <a href="ai-chatbot.html" class="sidebar-link">AI Chatbot</a>
+            <a href="resume-builder.html" class="sidebar-link">Resume Builder</a>
+            <a href="ppt-maker.html" class="sidebar-link">PPT Maker</a>
+            <a href="study-videos.html" class="sidebar-link">Study Videos</a>
+            <a href="timetable.html" class="sidebar-link">Timetable</a>
+            <a href="notes.html" class="sidebar-link">Notes</a>
+            <a href="goals.html" class="sidebar-link">Goals</a>
+            <a href="about.html" class="sidebar-link">About</a>
+            <a href="contact.html" class="sidebar-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <h1>Welcome back, Student! 👋</h1>
+                <p>Here's your productivity overview for today.</p>
+            </section>
+
+            <!-- Stats Cards -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <h3>Study Hours Today</h3>
+                            <div class="stat-value" data-target="4">0</div>
+                            <p>2 hours remaining</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3>Tasks Completed</h3>
+                            <div class="stat-value" data-target="8">0</div>
+                            <p>3 more to go</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <h3>Study Streak</h3>
+                            <div class="stat-value" data-target="12">0</div>
+                            <p>days in a row</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <h3>Goals Achieved</h3>
+                            <div class="stat-value" data-target="5">0</div>
+                            <p>this month</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h2>Weekly Study Progress</h2>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>Subject Distribution</h2>
+                    <canvas id="subjectChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Progress Bars -->
+            <section class="progress-section">
+                <h2>Today's Progress</h2>
+                <div class="progress-bars">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Mathematics</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Physics</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Chemistry</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>English</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar and Tasks -->
+            <section class="calendar-tasks-section">
+                <div class="calendar-container">
+                    <h2>Calendar</h2>
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button class="calendar-nav" id="prev-month">‹</button>
+                            <h3 id="calendar-month">October 2024</h3>
+                            <button class="calendar-nav" id="next-month">›</button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-day header">Sun</div>
+                            <div class="calendar-day header">Mon</div>
+                            <div class="calendar-day header">Tue</div>
+                            <div class="calendar-day header">Wed</div>
+                            <div class="calendar-day header">Thu</div>
+                            <div class="calendar-day header">Fri</div>
+                            <div class="calendar-day header">Sat</div>
+                            <!-- Days will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="tasks-container">
+                    <h2>Upcoming Tasks</h2>
+                    <div class="tasks-list">
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task1">
+                                <label for="task1"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>Complete Math Assignment</h4>
+                                <p>Due: Tomorrow, 5:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task2">
+                                <label for="task2"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>Physics Lab Report</h4>
+                                <p>Due: Friday, 12:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task3">
+                                <label for="task3"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>Chemistry Quiz Preparation</h4>
+                                <p>Due: Saturday, 10:00 AM</p>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task4">
+                                <label for="task4"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>English Essay Draft</h4>
+                                <p>Due: Next Monday, 9:00 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Student Planner</h3>
+                    <p>Your intelligent companion for academic success.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="ai-chatbot.html">AI Chatbot</a>
+                    <a href="resume-builder.html">Resume Builder</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <a href="ppt-maker.html">PPT Maker</a>
+                    <a href="study-videos.html">Study Videos</a>
+                    <a href="timetable.html">Timetable</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Student Planner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

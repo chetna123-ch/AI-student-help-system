@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - AI Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/resume-builder.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>AI Student Planner</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="ai-chatbot.html" class="nav-link">AI Chatbot</a>
+                <a href="resume-builder.html" class="nav-link active">Resume Builder</a>
+                <a href="ppt-maker.html" class="nav-link">PPT Maker</a>
+                <a href="study-videos.html" class="nav-link">Study Videos</a>
+                <a href="timetable.html" class="nav-link">Timetable</a>
+                <a href="notes.html" class="nav-link">Notes</a>
+                <a href="goals.html" class="nav-link">Goals</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <button id="menu-toggle" class="menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Home</a>
+            <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+            <a href="ai-chatbot.html" class="sidebar-link">AI Chatbot</a>
+            <a href="resume-builder.html" class="sidebar-link active">Resume Builder</a>
+            <a href="ppt-maker.html" class="sidebar-link">PPT Maker</a>
+            <a href="study-videos.html" class="sidebar-link">Study Videos</a>
+            <a href="timetable.html" class="sidebar-link">Timetable</a>
+            <a href="notes.html" class="sidebar-link">Notes</a>
+            <a href="goals.html" class="sidebar-link">Goals</a>
+            <a href="about.html" class="sidebar-link">About</a>
+            <a href="contact.html" class="sidebar-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Resume Builder Container -->
+    <main class="resume-builder-main">
+        <div class="resume-builder-container">
+            <div class="builder-section">
+                <h1>AI Resume Builder</h1>
+                <p>Create a professional resume in minutes with our AI-powered suggestions.</p>
+
+                <form class="resume-form" id="resume-form">
+                    <div class="form-section">
+                        <h2>Personal Information</h2>
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" placeholder="City, State, Country">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn (Optional)</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Professional Summary</h2>
+                        <div class="form-group">
+                            <label for="summary">Summary</label>
+                            <textarea id="summary" rows="4" placeholder="Write a brief summary about yourself and your career goals..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Skills</h2>
+                        <div class="form-group">
+                            <label for="skills">Skills (comma-separated)</label>
+                            <input type="text" id="skills" placeholder="JavaScript, Python, React, Node.js, SQL">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Education</h2>
+                        <div class="education-entries" id="education-entries">
+                            <div class="education-entry">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Degree</label>
+                                        <input type="text" placeholder="Bachelor of Science in Computer Science">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>University</label>
+                                        <input type="text" placeholder="University Name">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Graduation Year</label>
+                                        <input type="text" placeholder="2024">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>GPA</label>
+                                        <input type="text" placeholder="3.8/4.0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Experience</h2>
+                        <div class="experience-entries" id="experience-entries">
+                            <div class="experience-entry">
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" placeholder="Software Developer Intern">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Company</label>
+                                        <input type="text" placeholder="Tech Company Inc.">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Duration</label>
+                                        <input type="text" placeholder="June 2023 - August 2023">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="add-btn" onclick="addExperience()">+ Add Experience</button>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Projects</h2>
+                        <div class="project-entries" id="project-entries">
+                            <div class="project-entry">
+                                <div class="form-group">
+                                    <label>Project Name</label>
+                                    <input type="text" placeholder="AI Student Planner">
+                                </div>
+                                <div class="form-group">
+                                    <label>Technologies</label>
+                                    <input type="text" placeholder="HTML, CSS, JavaScript, Chart.js">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea rows="3" placeholder="Describe the project, your role, and key features..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Project Link (Optional)</label>
+                                    <input type="url" placeholder="https://github.com/username/project">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="add-btn" onclick="addProject()">+ Add Project</button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="generateResume()">Generate Resume</button>
+                        <button type="button" class="btn-primary" onclick="downloadResume()">Download PDF</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h2>Resume Preview</h2>
+                    <button class="preview-toggle" onclick="togglePreview()">📄</button>
+                </div>
+                <div class="resume-preview" id="resume-preview">
+                    <div class="resume-paper">
+                        <div class="resume-header">
+                            <h1 id="preview-name">Your Name</h1>
+                            <div class="contact-info">
+                                <span id="preview-email">email@example.com</span> |
+                                <span id="preview-phone">(555) 123-4567</span> |
+                                <span id="preview-address">City, State</span>
+                            </div>
+                            <div id="preview-linkedin" class="linkedin-link" style="display: none;">
+                                <a href="#" target="_blank">LinkedIn Profile</a>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>Professional Summary</h2>
+                            <p id="preview-summary">Your professional summary will appear here...</p>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>Skills</h2>
+                            <div id="preview-skills" class="skills-list">
+                                <span class="skill-tag">Skill 1</span>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>Education</h2>
+                            <div id="preview-education">
+                                <div class="education-item">
+                                    <h3>Degree Name</h3>
+                                    <p>University Name | Graduation Year | GPA</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>Experience</h2>
+                            <div id="preview-experience">
+                                <div class="experience-item">
+                                    <h3>Job Title</h3>
+                                    <p class="company-duration">Company Name | Duration</p>
+                                    <p>Description of responsibilities and achievements...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>Projects</h2>
+                            <div id="preview-projects">
+                                <div class="project-item">
+                                    <h3>Project Name</h3>
+                                    <p class="project-tech">Technologies: Tech Stack</p>
+                                    <p>Project description...</p>
+                                    <a href="#" class="project-link">View Project</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Student Planner</h3>
+                    <p>Your intelligent companion for academic success.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="ai-chatbot.html">AI Chatbot</a>
+                    <a href="resume-builder.html">Resume Builder</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <a href="ppt-maker.html">PPT Maker</a>
+                    <a href="study-videos.html">Study Videos</a>
+                    <a href="timetable.html">Timetable</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Student Planner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/resume-builder.js"></script>
+</body>
+</html>

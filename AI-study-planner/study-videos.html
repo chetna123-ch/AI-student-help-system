@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Videos - AI Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/study-videos.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>AI Student Planner</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="ai-chatbot.html" class="nav-link">AI Chatbot</a>
+                <a href="resume-builder.html" class="nav-link">Resume Builder</a>
+                <a href="ppt-maker.html" class="nav-link">PPT Maker</a>
+                <a href="study-videos.html" class="nav-link active">Study Videos</a>
+                <a href="timetable.html" class="nav-link">Timetable</a>
+                <a href="notes.html" class="nav-link">Notes</a>
+                <a href="goals.html" class="nav-link">Goals</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <button id="menu-toggle" class="menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Home</a>
+            <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+            <a href="ai-chatbot.html" class="sidebar-link">AI Chatbot</a>
+            <a href="resume-builder.html" class="sidebar-link">Resume Builder</a>
+            <a href="ppt-maker.html" class="sidebar-link">PPT Maker</a>
+            <a href="study-videos.html" class="sidebar-link active">Study Videos</a>
+            <a href="timetable.html" class="sidebar-link">Timetable</a>
+            <a href="notes.html" class="sidebar-link">Notes</a>
+            <a href="goals.html" class="sidebar-link">Goals</a>
+            <a href="about.html" class="sidebar-link">About</a>
+            <a href="contact.html" class="sidebar-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Study Videos Container -->
+    <main class="study-videos-main">
+        <div class="container">
+            <h1>Study Videos Library</h1>
+            <p>Access curated educational videos for all subjects</p>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search videos..." onkeyup="filterVideos()">
+                    <span>🔍</span>
+                </div>
+
+                <div class="category-buttons">
+                    <button class="category-btn active" onclick="filterByCategory('all')">All</button>
+                    <button class="category-btn" onclick="filterByCategory('python')">Python</button>
+                    <button class="category-btn" onclick="filterByCategory('java')">Java</button>
+                    <button class="category-btn" onclick="filterByCategory('web')">Web Dev</button>
+                    <button class="category-btn" onclick="filterByCategory('ai')">AI/ML</button>
+                    <button class="category-btn" onclick="filterByCategory('dbms')">DBMS</button>
+                    <button class="category-btn" onclick="filterByCategory('dsa')">DSA</button>
+                </div>
+            </div>
+
+            <!-- Videos Grid -->
+            <div class="videos-grid" id="videos-grid">
+                <!-- Videos will be generated here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Student Planner</h3>
+                    <p>Your intelligent companion for academic success.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="ai-chatbot.html">AI Chatbot</a>
+                    <a href="resume-builder.html">Resume Builder</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <a href="ppt-maker.html">PPT Maker</a>
+                    <a href="study-videos.html">Study Videos</a>
+                    <a href="timetable.html">Timetable</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Student Planner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const videos = [
+            // Python
+            { title: 'Python Basics for Beginners', category: 'python', channel: 'Code Academy', duration: '45:32', link: 'https://www.youtube.com/results?search_query=python+basics' },
+            { title: 'Advanced Python OOP', category: 'python', channel: 'Programming Hub', duration: '58:20', link: 'https://www.youtube.com/results?search_query=python+oop' },
+            { title: 'Python Data Science', category: 'python', channel: 'DataCamp', duration: '72:15', link: 'https://www.youtube.com/results?search_query=python+data+science' },
+            { title: 'Web Scraping with Python', category: 'python', channel: 'Tech Tutorials', duration: '38:45', link: 'https://www.youtube.com/results?search_query=python+web+scraping' },
+            
+            // Java
+            { title: 'Java for Beginners', category: 'java', channel: 'Code Academy', duration: '52:10', link: 'https://www.youtube.com/results?search_query=java+beginners' },
+            { title: 'Java OOP Concepts', category: 'java', channel: 'Programming Hub', duration: '65:30', link: 'https://www.youtube.com/results?search_query=java+oop' },
+            { title: 'Spring Boot Tutorial', category: 'java', channel: 'Tech Academy', duration: '80:45', link: 'https://www.youtube.com/results?search_query=spring+boot' },
+            { title: 'Java Multithreading', category: 'java', channel: 'Code Masters', duration: '48:20', link: 'https://www.youtube.com/results?search_query=java+multithreading' },
+            
+            // Web Development
+            { title: 'HTML & CSS Fundamentals', category: 'web', channel: 'Web Dev Simplified', duration: '42:15', link: 'https://www.youtube.com/results?search_query=html+css' },
+            { title: 'JavaScript Complete Course', category: 'web', channel: 'Code Academy', duration: '95:30', link: 'https://www.youtube.com/results?search_query=javascript+course' },
+            { title: 'React Mastery', category: 'web', channel: 'FreeCodeCamp', duration: '88:45', link: 'https://www.youtube.com/results?search_query=react+tutorial' },
+            { title: 'Node.js & Express', category: 'web', channel: 'Web Dev Tutorials', duration: '75:20', link: 'https://www.youtube.com/results?search_query=node+js+express' },
+            
+            // AI/ML
+            { title: 'Machine Learning Basics', category: 'ai', channel: 'AI Academy', duration: '68:40', link: 'https://www.youtube.com/results?search_query=machine+learning+basics' },
+            { title: 'Deep Learning Tutorial', category: 'ai', channel: 'The AI Guy', duration: '82:15', link: 'https://www.youtube.com/results?search_query=deep+learning' },
+            { title: 'TensorFlow & Keras', category: 'ai', channel: 'ML Masters', duration: '76:30', link: 'https://www.youtube.com/results?search_query=tensorflow+keras' },
+            { title: 'NLP Complete Guide', category: 'ai', channel: 'AI Institute', duration: '85:50', link: 'https://www.youtube.com/results?search_query=nlp+tutorial' },
+            
+            // DBMS
+            { title: 'SQL Fundamentals', category: 'dbms', channel: 'Database Experts', duration: '55:30', link: 'https://www.youtube.com/results?search_query=sql+course' },
+            { title: 'MySQL Complete Tutorial', category: 'dbms', channel: 'Tech Academy', duration: '68:20', link: 'https://www.youtube.com/results?search_query=mysql+tutorial' },
+            { title: 'MongoDB Basics', category: 'dbms', channel: 'NoSQL Masters', duration: '52:45', link: 'https://www.youtube.com/results?search_query=mongodb' },
+            { title: 'Database Design', category: 'dbms', channel: 'DB Academy', duration: '70:15', link: 'https://www.youtube.com/results?search_query=database+design' },
+            
+            // DSA
+            { title: 'Data Structures Basics', category: 'dsa', channel: 'AlgoExpert', duration: '62:30', link: 'https://www.youtube.com/results?search_query=data+structures' },
+            { title: 'Sorting Algorithms', category: 'dsa', channel: 'Code Masters', duration: '45:15', link: 'https://www.youtube.com/results?search_query=sorting+algorithms' },
+            { title: 'Graph Algorithms', category: 'dsa', channel: 'Algorithm Academy', duration: '78:40', link: 'https://www.youtube.com/results?search_query=graph+algorithms' },
+            { title: 'Dynamic Programming', category: 'dsa', channel: 'DP Experts', duration: '85:20', link: 'https://www.youtube.com/results?search_query=dynamic+programming' }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderVideos(videoList) {
+            const grid = document.getElementById('videos-grid');
+            grid.innerHTML = '';
+
+            videoList.forEach(video => {
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                card.innerHTML = `
+                    <div class="video-thumbnail">
+                        <div class="play-button">▶</div>
+                        <span class="duration">${video.duration}</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>${video.title}</h3>
+                        <p class="channel">${video.channel}</p>
+                        <span class="category-badge">${video.category.toUpperCase()}</span>
+                        <a href="${video.link}" target="_blank" class="play-btn">Watch Now</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter videos
+            const filtered = category === 'all' ? videos : videos.filter(v => v.category === category);
+            renderVideos(filtered);
+        }
+
+        function filterVideos() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const filtered = videos.filter(video =>
+                (currentCategory === 'all' || video.category === currentCategory) &&
+                (video.title.toLowerCase().includes(searchTerm) ||
+                 video.channel.toLowerCase().includes(searchTerm))
+            );
+            renderVideos(filtered);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVideos(videos);
+        });
+    </script>
+</body>
+</html>

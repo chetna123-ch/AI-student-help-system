@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT Maker - AI Student Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ppt-maker.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>AI Student Planner</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="ai-chatbot.html" class="nav-link">AI Chatbot</a>
+                <a href="resume-builder.html" class="nav-link">Resume Builder</a>
+                <a href="ppt-maker.html" class="nav-link active">PPT Maker</a>
+                <a href="study-videos.html" class="nav-link">Study Videos</a>
+                <a href="timetable.html" class="nav-link">Timetable</a>
+                <a href="notes.html" class="nav-link">Notes</a>
+                <a href="goals.html" class="nav-link">Goals</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+                <button id="menu-toggle" class="menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="sidebar-link">Home</a>
+            <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+            <a href="ai-chatbot.html" class="sidebar-link">AI Chatbot</a>
+            <a href="resume-builder.html" class="sidebar-link">Resume Builder</a>
+            <a href="ppt-maker.html" class="sidebar-link active">PPT Maker</a>
+            <a href="study-videos.html" class="sidebar-link">Study Videos</a>
+            <a href="timetable.html" class="sidebar-link">Timetable</a>
+            <a href="notes.html" class="sidebar-link">Notes</a>
+            <a href="goals.html" class="sidebar-link">Goals</a>
+            <a href="about.html" class="sidebar-link">About</a>
+            <a href="contact.html" class="sidebar-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- PPT Maker Container -->
+    <main class="ppt-maker-main">
+        <div class="container">
+            <h1>AI PowerPoint Maker</h1>
+            <p>Create stunning presentations in minutes with AI assistance!</p>
+
+            <div class="ppt-container">
+                <!-- Settings Panel -->
+                <div class="settings-panel">
+                    <div class="form-section">
+                        <h2>Presentation Settings</h2>
+                        
+                        <div class="form-group">
+                            <label for="ppt-topic">Presentation Topic</label>
+                            <input type="text" id="ppt-topic" placeholder="e.g., Machine Learning Basics" value="Introduction to AI">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ppt-slides">Number of Slides</label>
+                            <select id="ppt-slides">
+                                <option value="5">5 Slides</option>
+                                <option value="10" selected>10 Slides</option>
+                                <option value="15">15 Slides</option>
+                                <option value="20">20 Slides</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ppt-theme">Theme</label>
+                            <select id="ppt-theme">
+                                <option value="modern">Modern</option>
+                                <option value="gradient" selected>Gradient</option>
+                                <option value="minimalist">Minimalist</option>
+                                <option value="dark">Dark</option>
+                                <option value="colorful">Colorful</option>
+                            </select>
+                        </div>
+
+                        <button class="btn-primary" onclick="generatePresentation()">Generate Presentation</button>
+                    </div>
+
+                    <div class="theme-preview">
+                        <h3>Available Themes</h3>
+                        <div class="theme-cards">
+                            <div class="theme-card" style="background: linear-gradient(45deg, #667eea, #764ba2);">Modern</div>
+                            <div class="theme-card" style="background: linear-gradient(45deg, #f093fb, #f5576c);">Gradient</div>
+                            <div class="theme-card" style="background: #fff; border: 2px solid #ddd; color: #333;">Minimalist</div>
+                            <div class="theme-card" style="background: #1a1a2e;">Dark</div>
+                            <div class="theme-card" style="background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff);">Colorful</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <div class="slides-container">
+                        <div class="slides-header">
+                            <h2>Presentation Preview</h2>
+                            <div class="slide-counter">
+                                <button onclick="prevSlide()" class="nav-btn">‹</button>
+                                <span id="slide-number">1 / 10</span>
+                                <button onclick="nextSlide()" class="nav-btn">›</button>
+                            </div>
+                        </div>
+
+                        <div class="slide" id="current-slide">
+                            <div class="slide-content">
+                                <h1>Introduction to AI</h1>
+                                <p class="subtitle">Comprehensive Overview & Applications</p>
+                                <div class="slide-footer">
+                                    <span>Slide 1</span>
+                                    <span id="timestamp">Generated with AI</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slides-grid" id="slides-grid">
+                            <!-- Slides will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="ppt-actions">
+                <button class="btn-secondary" onclick="downloadPPT()">Download Presentation</button>
+                <button class="btn-primary" onclick="editSlides()">Edit Slides</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Student Planner</h3>
+                    <p>Your intelligent companion for academic success.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="ai-chatbot.html">AI Chatbot</a>
+                    <a href="resume-builder.html">Resume Builder</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <a href="ppt-maker.html">PPT Maker</a>
+                    <a href="study-videos.html">Study Videos</a>
+                    <a href="timetable.html">Timetable</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Student Planner. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentSlide = 0;
+        let totalSlides = 10;
+        let slides = [];
+
+        // Generate sample slides
+        function generatePresentation() {
+            const topic = document.getElementById('ppt-topic').value || 'Presentation';
+            const numSlides = parseInt(document.getElementById('ppt-slides').value);
+            const theme = document.getElementById('ppt-theme').value;
+
+            totalSlides = numSlides;
+            currentSlide = 0;
+            slides = [];
+
+            const topics = [
+                `${topic} - Introduction`,
+                `Overview & Basics`,
+                `Key Concepts & Definitions`,
+                `Historical Background`,
+                `Current Applications`,
+                `Technical Implementation`,
+                `Best Practices`,
+                `Case Studies & Examples`,
+                `Challenges & Solutions`,
+                `Future Perspectives`,
+                `Emerging Trends`,
+                `Industry Impact`,
+                `Research Findings`,
+                `Comparative Analysis`,
+                `Practical Guidelines`,
+                `Expert Recommendations`,
+                `Q&A Session`,
+                `Conclusion & Summary`,
+                `Thank You`
+            ];
+
+            for (let i = 0; i < numSlides; i++) {
+                slides.push({
+                    title: topics[i % topics.length],
+                    content: `Slide ${i + 1} Content - ${topic}`,
+                    theme: theme
+                });
+            }
+
+            displaySlide(0);
+            updateSlidesGrid();
+            alert(`Presentation generated with ${numSlides} slides!`);
+        }
+
+        function displaySlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            
+            currentSlide = index;
+            const slide = slides[index];
+            const currentSlideEl = document.getElementById('current-slide');
+            
+            // Set theme-based background
+            const themes = {
+                'modern': 'linear-gradient(45deg, #667eea, #764ba2)',
+                'gradient': 'linear-gradient(45deg, #f093fb, #f5576c)',
+                'minimalist': '#fafafa',
+                'dark': '#1a1a2e',
+                'colorful': 'linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff)'
+            };
+
+            currentSlideEl.style.background = themes[slide.theme];
+            currentSlideEl.style.color = slide.theme === 'minimalist' ? '#333' : '#fff';
+
+            currentSlideEl.innerHTML = `
+                <div class="slide-content">
+                    <h1>${slide.title}</h1>
+                    <p class="subtitle">${slide.content}</p>
+                    <div class="slide-footer">
+                        <span>Slide ${index + 1}</span>
+                        <span>${slide.theme} Theme</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('slide-number').textContent = `${index + 1} / ${totalSlides}`;
+        }
+
+        function updateSlidesGrid() {
+            const grid = document.getElementById('slides-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < Math.min(slides.length, 6); i++) {
+                const thumbnail = document.createElement('div');
+                thumbnail.className = `slide-thumbnail ${i === currentSlide ? 'active' : ''}`;
+                thumbnail.textContent = `Slide ${i + 1}`;
+                thumbnail.onclick = () => displaySlide(i);
+                grid.appendChild(thumbnail);
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                displaySlide(currentSlide + 1);
+                updateSlidesGrid();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                displaySlide(currentSlide - 1);
+                updateSlidesGrid();
+            }
+        }
+
+        function downloadPPT() {
+            alert('In production, this would generate and download a PowerPoint file (.pptx) using a library like pptxgen.js');
+        }
+
+        function editSlides() {
+            alert('Slide editing feature would allow you to modify content, add images, and customize animations.');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            generatePresentation();
+        });
+    </script>
+</body>
+</html>
